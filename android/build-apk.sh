@@ -12,7 +12,7 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/res/drawable" "$tmp/classes" "$tmp/dex" apk-output
 cp icon-512.png "$tmp/res/drawable/ledger_icon.png"
 "$buildtools/aapt2" compile --dir "$tmp/res" -o "$tmp/res.zip"
-"$buildtools/aapt2" link -I "$api" --manifest android/AndroidManifest.xml --min-sdk-version 23 --target-sdk-version 35 --version-code 1 --version-name 1.0.0 -o "$tmp/unsigned.apk" "$tmp/res.zip"
+"$buildtools/aapt2" link -I "$api" --manifest android/AndroidManifest.xml --min-sdk-version 23 --target-sdk-version 35 --version-code 2 --version-name 1.0.2 -o "$tmp/unsigned.apk" "$tmp/res.zip"
 javac --release 8 -classpath "$api" -d "$tmp/classes" android/MainActivity.java
 "$buildtools/d8" --lib "$api" --min-api 23 --output "$tmp/dex" "$tmp/classes/com/aliceinthebottle/paydayledger/MainActivity.class"
 (cd "$tmp/dex" && zip -q "$tmp/unsigned.apk" classes.dex)
