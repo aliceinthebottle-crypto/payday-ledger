@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MainActivity extends Activity {
-    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=3";
+    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=4";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -25,10 +25,10 @@ public final class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
         root.setPadding(40, 40, 40, 40);
-        root.setBackgroundColor(Color.rgb(248, 245, 252));
+        root.setBackgroundColor(Color.rgb(247, 242, 232));
         TextView title = new TextView(this);
         title.setText("월급날 가계부");
-        title.setTextColor(Color.rgb(75, 52, 95));
+        title.setTextColor(Color.rgb(77, 50, 35));
         title.setTextSize(25);
         title.setGravity(Gravity.CENTER);
         root.addView(title);
@@ -45,7 +45,7 @@ public final class MainActivity extends Activity {
         // WebView, so the existing site's storage and Google OAuth keep working.
         Bundle extras = new Bundle();
         extras.putBinder("android.support.customtabs.extra.SESSION", null);
-        extras.putInt("android.support.customtabs.extra.TOOLBAR_COLOR", Color.rgb(248,245,252));
+        extras.putInt("android.support.customtabs.extra.TOOLBAR_COLOR", Color.rgb(247,242,232));
         extras.putBoolean("android.support.customtabs.extra.ENABLE_URLBAR_HIDING", true);
         intent.putExtras(extras);
         try {
