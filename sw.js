@@ -1,4 +1,4 @@
-const CACHE='payday-ledger-v4';
+const CACHE='payday-ledger-v5';
 const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.png','./icon-512.png','./tea-bear.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('payday-ledger-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

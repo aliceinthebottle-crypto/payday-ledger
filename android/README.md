@@ -1,9 +1,9 @@
 # Android APK
 
-This Android launcher opens the existing hosted ledger in a browser-powered Custom Tab, where available. It deliberately does not use an embedded WebView or request Google credentials. The web site's records, Drive configuration, and OAuth continue to be managed by the browser; use the same browser/profile as before.
+The launcher opens the existing ledger in a browser-powered Custom Tab, where available, rather than an embedded WebView. Use the same browser/profile as before to retain ledger data and Google Drive configuration. The first load needs an internet connection; subsequent offline use depends on the site's existing cache.
 
-The launcher is not a native reproduction of the ledger, and needs a compatible installed browser. The first load needs internet; subsequent offline access depends on the existing service worker cache.
+## Release signing
 
-The build produces a signed installable APK using a one-time signing key kept only in the runner's temporary files. Website updates do not require reinstalling the APK. If a future launcher build must replace it, first back up data and uninstall/reinstall because the signing key changes. No ledger data is built into the APK.
+Starting with the next permanent-signer release, APKs require the repository's encrypted Actions secret `APK_SIGNING_BUNDLE`. The signing secret must never appear in the Git repository, logs, artifacts, or other public files. Keep a private backup of the original signing bundle in a secure place. The public certificate SHA-256 is stored in `android/signing-cert-sha256.txt`; the build refuses to publish a differently signed APK. The Actions run number provides increasing version codes. Users migrating from earlier temporary-signed APKs must uninstall the old launcher once and install the permanent-signed APK; future releases with the same certificate and increasing version codes can be installed over it. Back up financial records first. Do not clear the browser data.
 
-Build: run `bash android/build-apk.sh` from the repository on a host with Android SDK Platform 35, Build Tools, Java JDK and OpenSSL.
+Build: run `bash android/build-apk.sh` with `APK_SIGNING_BUNDLE` securely configured on a host with Android SDK Platform 35, Build Tools, Java JDK and OpenSSL.

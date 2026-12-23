@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MainActivity extends Activity {
-    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=4";
+    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=5";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);

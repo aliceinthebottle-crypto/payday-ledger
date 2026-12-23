@@ -2,3 +2,8 @@
 월급날-가계부-*.csv
 backups/
 .env
+*.p12
+*.jks
+*.keystore
+*signing-secret*
+apk-output/

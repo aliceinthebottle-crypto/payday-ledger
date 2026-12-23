@@ -16,7 +16,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Test ledger
+        run: node tests/ledger.test.cjs
       - name: Build and verify signed APK
+        env:
+          APK_SIGNING_BUNDLE: ${{ secrets.APK_SIGNING_BUNDLE }}
         run: bash android/build-apk.sh
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
@@ -29,4 +33,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="android-v1.0.${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" apk-output/payday-ledger.apk --target "$GITHUB_SHA" --title "월급날 가계부 Android APK" --notes "Browser-powered Android launcher. The ledger stays in your browser and web updates are applied automatically. This standalone APK is signed with a one-time key; a subsequent native launcher version may require uninstalling and reinstalling."
+          gh release create "$TAG" apk-output/payday-ledger.apk --target "$GITHUB_SHA" --title "월급날 가계부 Android APK" --notes "Transparent bear icon and permanent verified signer. Migrate once from versions signed with the old temporary keys; future APK updates with this same signer can be installed in place. Regular web UI updates are applied automatically."
