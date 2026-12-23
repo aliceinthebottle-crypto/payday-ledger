@@ -34,7 +34,7 @@ const getPeriodForDate=d=>periods().slice().reverse().find(p=>d>=p.start);
 const pRecords=p=>state.records.filter(r=>inPeriod(r.date,p));
 const expenses=arr=>arr.filter(r=>r.type==='expense');
 const incomes=arr=>arr.filter(r=>r.type==='income');
-const periodLabel=p=>p?p.label+' 가계부':'월급날 가계부';
+const periodLabel=p=>p?p.label+' 가계부':'마이가계부';
 const periodRange=p=>p?labelDate(p.start)+' ~ '+(endOf(p)?labelDate(endOf(p)):'다음 달 시작 전'):'월급날에 첫 정산 기간을 시작해 보세요.';
 const monthLabel=n=>Math.floor(n/12)+'년 '+(n%12+1)+'월';
 const nextMonthNumber=start=>{const d=parseDate(start);return d.getFullYear()*12+d.getMonth()+1};
@@ -63,10 +63,10 @@ function navButton(page,l,ico,mobile=false){return btn(icon(ico)+'<span>'+l+'</s
 function render(){
  const p=period(), recs=pRecords(p), e=expenses(recs), inc=incomes(recs);
  const nav=navButton('ledger','캘린더','calendar')+navButton('stats','통계','chart')+navButton('settings','설정','settings');
- const brand='<div class="brand"><div class="brand-mark">'+icon('wallet')+'</div><div><strong>월급날 가계부</strong><span class="small muted">나의 소비 기록</span></div></div>';
+ const brand='<div class="brand"><div class="brand-mark">'+icon('wallet')+'</div><div><strong>마이가계부</strong><span class="small muted">나의 소비 기록</span></div></div>';
  const sidebar='<aside class="sidebar">'+brand+'<nav class="nav" aria-label="주 메뉴">'+nav+'</nav><div class="sidebar-foot"><div class="status small"><span class="dot"></span>'+ (storageError?'저장 확인 필요':'기기 저장 중')+'</div><div class="small muted" style="margin-top:5px">기록은 이 기기에 보관됩니다.</div></div></aside>';
  const mobile='<nav class="mobile-nav" aria-label="하단 메뉴">'+navButton('ledger','캘린더','calendar',true)+navButton('stats','통계','chart',true)+btn(icon('plus')+'<span>기록</span>','new-record','record-nav')+navButton('settings','설정','settings',true)+'</nav>';
- const title=view==='ledger'?(p?p.label.replace(/^\d{4}년 /,'')+' 가계부':'월급날 가계부'):view==='stats'?'소비 통계':'설정';
+ const title=view==='ledger'?(p?p.label.replace(/^\d{4}년 /,'')+' 가계부':'마이가계부'):view==='stats'?'소비 통계':'설정';
  const sub=view==='ledger'?'':view==='stats'?'정산 기간별 소비 흐름을 확인해 보세요.':'카테고리와 데이터 백업을 관리하세요.';
  const header='<header class="topbar"><div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div><div class="actions">'+(view!=='settings'?btn(icon('plus')+' 기록 추가','new-record','primary btn-icon top-record')+btn(icon('calendar')+' '+esc(nextShort())+' 시작','new-period','secondary btn-icon mobile-start'):'')+'</div></header>';
  const periodBar='<div class="period-bar"><div class="period-select">'+(p?'<select id="period-select" aria-label="정산 기간">'+periods().slice().reverse().map(x=>'<option value="'+esc(x.id)+'" '+(x.id===p.id?'selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select><span class="status-chip '+(endOf(p)?'closed':'')+'">'+(endOf(p)?'마감됨':'진행 중')+'</span>'+btn('월 이름 수정','rename-period','today-button btn-icon',idData(p.id)):'<span class="status-chip">첫 시작 전</span>')+'<span class="period-range">'+esc(periodRange(p))+'</span></div>'+btn(icon('calendar')+' '+esc(nextShort())+' 시작','new-period','secondary btn-icon desktop-start')+'</div>';

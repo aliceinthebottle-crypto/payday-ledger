@@ -33,4 +33,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="android-v1.0.${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" apk-output/payday-ledger.apk --target "$GITHUB_SHA" --title "월급날 가계부 Android APK" --notes "Transparent bear icon and permanent verified signer. Migrate once from versions signed with the old temporary keys; future APK updates with this same signer can be installed in place. Regular web UI updates are applied automatically."
+          gh release create "$TAG" apk-output/payday-ledger.apk --target "$GITHUB_SHA" --title "마이가계부 Android APK" --notes "My Ledger Android launcher with permanent verified signer. Updates can be installed over v1.0.5 or newer versions signed with the same certificate. Regular web UI updates are applied automatically."

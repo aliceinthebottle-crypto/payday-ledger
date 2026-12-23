@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MainActivity extends Activity {
-    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=5";
+    private static final String APP_URL = "https://aliceinthebottle-crypto.github.io/payday-ledger/?release=6";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -27,7 +27,7 @@ public final class MainActivity extends Activity {
         root.setPadding(40, 40, 40, 40);
         root.setBackgroundColor(Color.rgb(247, 242, 232));
         TextView title = new TextView(this);
-        title.setText("월급날 가계부");
+        title.setText("마이가계부");
         title.setTextColor(Color.rgb(77, 50, 35));
         title.setTextSize(25);
         title.setGravity(Gravity.CENTER);
